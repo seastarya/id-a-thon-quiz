@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src https://static.inaturalist.org; connect-src https://api.inaturalist.org; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src https://static.inaturalist.org; connect-src https://api.inaturalist.org; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find your ID-a-thon tier</title>
@@ -90,7 +90,7 @@ const CONTENT = {
       foundNone: "Got it: {login} hasn't made an ID for someone else yet.",
       next: "Next ->",
       notFound: "We can't find that username. Check the spelling and try again.",
-      invalid: "Usernames can only have letters, numbers, hyphens, and underscores.",
+      invalid: "Usernames start with a letter and can only have letters, numbers, hyphens, and underscores.",
       offline: "We can't reach iNaturalist right now, so we'll go by your answers. Your links will still work.",
       busy: "iNaturalist is busy right now, so we'll go by your answers. Your links will still work.",
       tooMany: "That's enough lookups for one visit, so we'll go by your answers.",
@@ -108,57 +108,55 @@ const CONTENT = {
   },
 
   weeks: {
-    1: { topic: "mystery photos", dates: "Jan 1–9", start: "2027-01-01", image: "fungus",
-         pick: "Week 1 (Jan 1–9), mystery observations nobody has identified yet.",
-         guides: ["unknowns", "newAccounts", "captive"], anchor: "week-1",
+    1: { topic: "Unknowns & New Users", dates: "Jan 1–9", start: "2027-01-01", reveal: "2026-12-01", image: "fungus",
+         pick: "Week 1 (Jan 1–9), giving Unknown observations their first ID and welcoming new users.",
+         guides: ["unknowns", "captive", "newAccounts"],
          asYouGo: "Mark captive/cultivated if needed.",
-         extra: "Finished this week's challenges? Go back and do more of the one you enjoyed the most!" },
-    2: { topic: "plants", dates: "Jan 10–16", start: "2027-01-10", image: "plant",
+         extra: "Finished this week's challenges? Go back and do more of the one you enjoyed most!" },
+    2: { topic: "Plants", dates: "Jan 10–16", start: "2027-01-10", image: "plant",
          pick: "Week 2 (Jan 10–16), plants, from ferns to palms.",
-         guides: ["vascular", "flowering", "ferns", "grasses", "palms", "captive"], anchor: "week-2",
+         guides: ["vascular", "ferns", "flowering", "palms", "grasses"],
          asYouGo: "Mark captive/cultivated if needed.",
-         extra: "Finished this week's challenges? Go back and do more of the one you enjoyed the most, or try one of the other plant sorting activities!" },
-    3: { topic: "the details", dates: "Jan 17–23", start: "2027-01-17", image: "insect",
-         pick: "Week 3 (Jan 17–23), details like flowers, fruit, and life stages.",
-         guides: ["annotPlants", "annotBugs", "captive"], anchor: "week-3",
+         extra: "Finished this week's challenges? Go back and do more of the one you enjoyed most, or try another plant sorting guide!" },
+    3: { topic: "Annotations", dates: "Jan 17–23", start: "2027-01-17", image: "insect",
+         pick: "Week 3 (Jan 17–23), annotations like flowering, fruiting, and life stage.",
+         guides: ["annotPlants", "annotBugs"],
          asYouGo: "Mark captive/cultivated if needed.",
-         extra: "Finished this week's challenges? Go back and do more of the one you enjoyed the most!" },
-    4: { topic: "bugs and spiders", dates: "Jan 24–31", start: "2027-01-24", image: "arachnid",
+         extra: "Finished this week's challenges? Go back and do more of the one you enjoyed most!" },
+    4: { topic: "Arthropods", dates: "Jan 24–31", start: "2027-01-24", image: "arachnid",
          pick: "Week 4 (Jan 24–31), bugs, spiders, and their relatives.",
-         guides: ["arthropods", "arachnids", "winged", "odonata", "orthoptera", "captive"], anchor: "week-4",
+         guides: ["arthropods", "arachnids", "odonata", "orthoptera", "winged"],
          asYouGo: "Add some annotations as you go.",
-         extra: "Finished this week's challenges? Go back and do more of the one you enjoyed the most, or try one of the other arthropod sorting activities!" }
+         extra: "Finished this week's challenges? Go back and do more of the one you enjoyed most, or try another arthropod sorting guide!" }
   },
 
-  guidesUrl: "https://www.inaturalist.org/pages/id-a-thon#{anchor}",
-  guidesPh: "",
-  weekUrl: "https://www.inaturalist.org/pages/id-a-thon#{anchor}",
-  weekLink: "Week {n} on the ID-a-thon page ->",
-  bestPractices: { lead: "", text: "Best practices ->", url: "https://www.inaturalist.org/pages/id-a-thon#best-practices" },
+  weekUrl: "https://www.inaturalist.org/pages/id-a-thon#weeks",
+  weekLink: "Weekly guides on the ID-a-thon page ->",
+  bestPractices: { lead: "", text: "Best practices ->", url: "https://www.inaturalist.org/pages/id-a-thon#bestpractices" },
   guides: {
-    unknowns:      { name: "Unknowns", anchor: "unknowns" },
-    newAccounts:   { name: "Helping new accounts", anchor: "new-accounts" },
-    captive:       { name: "Captive/cultivated", anchor: "captive-cultivated" },
-    vascular:      { name: "Vascular plants", anchor: "vascular-plants" },
-    ferns:         { name: "Ferns", anchor: "ferns" },
-    flowering:     { name: "Flowering plants", anchor: "flowering-plants" },
-    palms:         { name: "Palms", anchor: "palms" },
-    grasses:       { name: "Grasses & allies", anchor: "grasses" },
-    annotPlants:   { name: "Annotating flowering plants", anchor: "annotating-flowering-plants" },
-    annotBugs:     { name: "Annotating arthropods", anchor: "annotating-arthropods" },
-    arthropods:    { name: "Arthropods", anchor: "arthropods" },
-    arachnids:     { name: "Arachnids", anchor: "arachnids" },
-    odonata:       { name: "Dragonflies & damselflies", anchor: "dragonflies-damselflies" },
-    winged:        { name: "Winged insects", anchor: "winged-insects" },
-    orthoptera:    { name: "Grasshoppers, crickets & katydids", anchor: "grasshoppers-crickets-katydids" }
+    unknowns:    { name: "Identifying Unknowns", pdf: "https://drive.google.com/file/d/1iR6RKafy-5fzH4Vb4eD8nU1T9wbRliY8/view?usp=sharing" },
+    captive:     { name: "Captive/cultivated", pdf: "https://drive.google.com/file/d/1TuHKTAS2DtZYK74ELWvqCu3voKp2ZmOW/view?usp=sharing" },
+    newAccounts: { name: "Helping new users", pdf: "https://drive.google.com/file/d/1g72Xr2mqbSJFHVUS480PUAQw2ppLjJbp/view?usp=sharing" },
+    vascular:    { name: "Vascular plants", pdf: "https://drive.google.com/file/d/105S6DuKEbePdmf7eysWPL7nnLklobA3i/view?usp=sharing" },
+    ferns:       { name: "Ferns", pdf: "https://drive.google.com/file/d/1hl5RFZPXuAITo2o9XDFUsXj2JDIKkN6I/view?usp=sharing" },
+    flowering:   { name: "Flowering plants", pdf: "https://drive.google.com/file/d/19E5ZanBv4IS1F7jDPjzfs1Leb3DS_wbC/view?usp=sharing" },
+    palms:       { name: "Palms", pdf: "https://drive.google.com/file/d/1IpboPBwReDab_PpArvwKbNPGUeA1U3RK/view?usp=sharing" },
+    grasses:     { name: "Grasses & allies", pdf: "https://drive.google.com/file/d/1SfjzAmKxL6PfdM-PaT1qrNi4kmr3un37/view?usp=sharing" },
+    annotPlants: { name: "Annotating flowering plants", pdf: "https://drive.google.com/file/d/1QYE35Vw1lTXZrVd0puLaQyQn3Sgy7zvx/view?usp=sharing" },
+    annotBugs:   { name: "Annotating arthropods", pdf: "https://drive.google.com/file/d/1fiOBjNiaI5L-vYb8ciuM10KlCeX_pTy7/view?usp=sharing" },
+    arthropods:  { name: "Arthropods", pdf: "https://drive.google.com/file/d/1QVKlvlbDyMEOYfmoevwEFPgBhOEp6AsX/view?usp=sharing" },
+    arachnids:   { name: "Arachnids", pdf: "https://drive.google.com/file/d/1is3L_Ma8b6xmVQ-U1yFL4SxxBLVPnzuc/view?usp=sharing" },
+    odonata:     { name: "Dragonflies & damselflies", pdf: "https://drive.google.com/file/d/1g-iRzjjKMcKqt3saV9txzICPUxnxyuEe/view?usp=sharing" },
+    orthoptera:  { name: "Grasshoppers, katydids & crickets", pdf: "https://drive.google.com/file/d/1FDRq6C1n_OQeCkC8Pky7YabmS0WGqEas/view?usp=sharing" },
+    winged:      { name: "Winged insects", pdf: "https://drive.google.com/file/d/1Nv3pY_oHPXQNScETjpm4b8ny8uOzsH0V/view?usp=sharing" }
   },
-  guidePreview: { text: "See an example ->", lead: "Each challenge has a guide.", url: "https://www.inaturalist.org/pages/id-a-thon#preview" },
+  guidePreview: { text: "See an example ->", lead: "Each challenge has a guide.", url: "https://drive.google.com/file/d/1iR6RKafy-5fzH4Vb4eD8nU1T9wbRliY8/view?usp=sharing" },
 
   links: {
-    ownUnknowns:   { text: "Open your Unknowns ->", url: "https://www.inaturalist.org/observations/identify?identified=false&user_id={user}" },
-    ownFlowering:  { text: "Open your flowering plants ->", url: "https://www.inaturalist.org/observations/identify?quality_grade=needs_id,research&taxon_id=47125&user_id={user}" },
-    ownArthropods: { text: "Open your arthropods ->", url: "https://www.inaturalist.org/observations/identify?quality_grade=needs_id,research&taxon_id=47120&user_id={user}" },
-    ownBoth:       { text: "Open your plants and arthropods ->", url: "https://www.inaturalist.org/observations/identify?quality_grade=needs_id,research&taxon_id=47125,47120&user_id={user}" },
+    ownUnknowns:   { text: "Open your Unknowns ->", url: "https://www.inaturalist.org/observations/identify?reviewed=any&identified=false&user_id={user}" },
+    ownFlowering:  { text: "Open your flowering plants ->", url: "https://www.inaturalist.org/observations/identify?reviewed=any&quality_grade=needs_id,research&taxon_id=47125&user_id={user}" },
+    ownArthropods: { text: "Open your arthropods ->", url: "https://www.inaturalist.org/observations/identify?reviewed=any&quality_grade=needs_id,research&taxon_id=47120&user_id={user}" },
+    ownBoth:       { text: "Open your plants and arthropods ->", url: "https://www.inaturalist.org/observations/identify?reviewed=any&quality_grade=needs_id,research&taxon_id=47125,47120&user_id={user}" },
     newcomers:     { text: "Open newcomers' observations ->", url: "https://www.inaturalist.org/observations/identify?user_after=4w" }
   },
   noUserLink: "Add your username on your tier page to get a link to your own observations.",
@@ -166,14 +164,14 @@ const CONTENT = {
 
   tracks: {
     getting: {
-      slug: "getting-started", name: "Getting started", image: "amphibian",
+      slug: "getting-started", name: "Getting Started", image: "amphibian", n: 1,
       who: "For anyone who hasn't made an ID for someone else yet. It doesn't matter when you joined.",
       does: "First you'll name a few of your own observations, then make your first ID for someone else. Later weeks cover sorting plants and bugs, plus adding details like life stage.",
-      pdf: { url: "https://static.inaturalist.org/wiki_page_attachments/ID-a-thon-2027-getting-started.pdf" },
+      pdf: { url: "https://drive.google.com/file/d/1YZ2wCvmKlto_YWOd5xk229tiZdpPv9gY/view?usp=sharing" },
       weekTotals: { 1: [11, 0], 2: [16, 0], 3: [0, 15], 4: [16, 0] },
       weeks: {
         1: { guides: ["unknowns", "captive"], challenges: [
-          { text: "Read the guide to IDing unknown observations. Then add an ID to one of your own Unknown observations. Broad IDs like “Plants” or “Insects” count.", link: "ownUnknowns" },
+          { text: "Read the guide to identifying Unknown observations. Then add an ID to one of your own Unknown observations. Broad IDs like “Plants” or “Insects” count. No Unknowns of your own? Consider this one done.", link: "ownUnknowns" },
           { text: "Make your first ID for someone else, on one of their Unknown observations." },
           { text: "Make 10 IDs on other people's Unknown observations. Then try to clear your own Unknowns.", link: "ownUnknowns" } ] },
         2: { guides: ["vascular", "ferns"], challenges: [
@@ -183,7 +181,7 @@ const CONTENT = {
         3: { guides: ["annotPlants", "annotBugs"], challenges: [
           { text: "Read the guide to annotating flowering plants. Annotate 5 of your own flowering plant observations.", link: "ownFlowering" },
           { text: "Read the guide to annotating arthropods. Annotate 5 of your own arthropod observations.", link: "ownArthropods" },
-          { text: "Add annotations to 5 observations by other people, either flowering plants or arthropods (whichever you liked doing most)." } ] },
+          { text: "Add annotations to 5 observations by other people: flowering plants or arthropods, whichever you liked more." } ] },
         4: { guides: ["arthropods", "arachnids"], challenges: [
           { text: "Read the guide to sorting arthropods. Sort 1 arthropod observation made by someone else." },
           { text: "Now sort 10 arthropod observations made by other people." },
@@ -191,14 +189,14 @@ const CONTENT = {
       }
     },
     building: {
-      slug: "building-skills", name: "Building skills", image: "mollusk",
+      slug: "building-skills", name: "Building Skills", image: "mollusk", n: 2,
       who: "For people who made 1 to 50 IDs for others in 2026, or some before that.",
       does: "You'll clear out your own Unknowns and help some newcomers, then learn to sort plants and arthropods.",
-      pdf: { url: "https://static.inaturalist.org/wiki_page_attachments/ID-a-thon-2027-building-skills.pdf" },
+      pdf: { url: "https://drive.google.com/file/d/1h2Wuw7i0soWKaUbpkOV0yWlsAc8iHR80/view?usp=sharing" },
       weekTotals: { 1: [15, 0], 2: [25, 0], 3: [0, 30], 4: [25, 0] },
       weeks: {
         1: { guides: ["unknowns", "captive"], challenges: [
-          { text: "Read the guide to IDing unknown observations. Clear your own Unknowns, or the first 5 if you have many. Broad IDs like “Plants” or “Insects” count.", link: "ownUnknowns" },
+          { text: "Read the guide to identifying Unknown observations. Clear your own Unknowns, or the first 5 if you have lots. Broad IDs like “Plants” or “Insects” count. No Unknowns of your own? Consider this one done.", link: "ownUnknowns" },
           { text: "Make 5 IDs on other people's Unknowns. Broad IDs are fine." },
           { text: "Make 10 more IDs on other people's Unknowns. Broad IDs are fine." } ] },
         2: { guides: ["vascular", "ferns"], challenges: [
@@ -207,24 +205,24 @@ const CONTENT = {
           { text: "Read the guide to sorting ferns. Sort 10 fern observations made by other people." } ] },
         3: { guides: ["annotPlants", "annotBugs"], challenges: [
           { text: "Read the guides to annotating flowering plants and annotating arthropods. Annotate 10 of your own observations.", link: "ownBoth" },
-          { text: "Add annotations to 10 flowering plant observations made by others." },
-          { text: "Add annotations to 10 arthropod observations made by others." } ] },
-        4: { guides: ["arthropods", "arachnids"], challenges: [
+          { text: "Add annotations to 10 flowering plant observations made by other people." },
+          { text: "Add annotations to 10 arthropod observations made by other people." } ] },
+        4: { guides: ["arthropods", "arachnids", "odonata"], challenges: [
           { text: "Read the guide to sorting arthropods. Sort 5 arthropod observations made by other people." },
-          { text: "Now sort 10 arthropod observations made by other people." },
-          { text: "Read the guide to sorting arachnids. Sort 10 arachnid observations made by other people." } ] }
+          { text: "Read the guide to sorting arachnids. Sort 10 arachnid observations made by other people." },
+          { text: "Read the guide to sorting dragonflies and damselflies (page 1). Sort 10 dragonfly and damselfly observations made by other people." } ] }
       }
     },
     leveling: {
-      slug: "leveling-up", name: "Leveling up", image: "bird",
+      slug: "leveling-up", name: "Leveling Up", image: "bird", n: 3,
       who: "For people who made 51 to 500 IDs for others in 2026.",
       does: "You'll welcome newcomers and pick up a few new groups, like palms and dragonflies.",
-      pdf: { url: "https://static.inaturalist.org/wiki_page_attachments/ID-a-thon-2027-leveling-up.pdf" },
+      pdf: { url: "https://drive.google.com/file/d/185KcwKkrxXq24jYttqZvILJt6J0YCWlC/view?usp=sharing" },
       weekTotals: { 1: [35, 0], 2: [50, 0], 3: [0, 60], 4: [65, 0] },
       weeks: {
         1: { guides: ["unknowns", "newAccounts", "captive"], challenges: [
-          { text: "Read the guide to IDing unknown observations. Clear your own Unknowns, if you have any. If you don't, make 10 IDs on other people's Unknowns.", link: "ownUnknowns" },
-          { text: "Read the guide to helping new accounts. Add an ID on 10 observations by newcomers (Unknowns or not, your choice) and welcome some of them with a short, friendly comment.", link: "newcomers" },
+          { text: "Read the guide to identifying Unknown observations. Clear your own Unknowns, if you have any. If you don't, make 10 IDs on other people's Unknowns instead.", link: "ownUnknowns" },
+          { text: "Read the guide to helping new users. Add an ID on 10 observations by newcomers (Unknowns or not, your choice) and welcome some of them with a short, friendly comment.", link: "newcomers" },
           { text: "Make 25 IDs on Unknowns, as specific as you're confident about." } ] },
         2: { guides: ["ferns", "flowering", "palms"], challenges: [
           { text: "Read the guide to sorting ferns. Sort 10 fern observations made by other people." },
@@ -232,43 +230,43 @@ const CONTENT = {
           { text: "Read the guide to sorting palms. Sort 25 palm observations made by other people." } ] },
         3: { guides: ["annotPlants", "annotBugs"], challenges: [
           { text: "Read the guides to annotating flowering plants and annotating arthropods. Annotate 10 of your own observations.", link: "ownBoth" },
-          { text: "Annotate 25 flowering plant observations, yours or other people's." },
-          { text: "Annotate 25 arthropod observations, yours or other people's." } ] },
-        4: { guides: ["odonata", "winged"], challenges: [
-          { text: "Read the guide to sorting dragonflies and damselflies (the first page). Sort 15 dragonfly and damselfly observations made by other people." },
-          { text: "Read the guide to sorting dragonflies (the second page of the same guide). Sort 25 dragonfly observations made by other people." },
-          { text: "Read the guide to sorting winged insects. Sort 25 winged insect observations made by other people." } ] }
+          { text: "Annotate 25 flowering plant observations in total, yours or other people's." },
+          { text: "Annotate 25 arthropod observations in total, yours or other people's." } ] },
+        4: { guides: ["odonata", "orthoptera"], challenges: [
+          { text: "Read the guide to sorting dragonflies and damselflies (page 1). Sort 15 dragonfly and damselfly observations made by other people." },
+          { text: "Read the guide to sorting grasshoppers, katydids, and crickets. Sort 25 grasshopper, katydid, and cricket observations made by other people." },
+          { text: "Read the guide to sorting dragonflies (page 2 of the dragonflies and damselflies guide). Sort 25 dragonfly observations made by other people." } ] }
       }
     },
     deep: {
-      slug: "going-deep", name: "Going deep", image: "fungus",
+      slug: "going-deep", name: "Going Deep", image: "fungus", n: 4,
       who: "For people who made more than 500 IDs for others in 2026, for fun or for work.",
       does: "Expect bigger batches and harder groups, like grasses and damselflies, with plenty of newcomers to welcome along the way.",
-      pdf: { url: "https://static.inaturalist.org/wiki_page_attachments/ID-a-thon-2027-going-deep.pdf" },
+      pdf: { url: "https://drive.google.com/file/d/1YlMSbVYny9LjWnOWaeEx2V26DBko5xiw/view?usp=sharing" },
       weekTotals: { 1: [100, 0], 2: [125, 0], 3: [0, 125], 4: [125, 0] },
       weeks: {
         1: { guides: ["unknowns", "newAccounts", "captive"], challenges: [
-          { text: "Read the guide to IDing unknown observations. Make 25 IDs on Unknowns." },
-          { text: "Read the guide to helping new accounts. Add an ID on 25 Unknown observations by newcomers and welcome some of them with a short, friendly comment.", link: "newcomers" },
-          { text: "Add an ID on 50 observations by newcomers, Unknown or not. Use the filters to pull up groups you know how to ID, and welcome some of them with a short, friendly comment.", link: "newcomers" } ] },
+          { text: "Read the guide to identifying Unknown observations. Make 25 IDs on Unknowns." },
+          { text: "Read the guide to helping new users. Add an ID on 25 Unknown observations by newcomers and welcome some of them with a short, friendly comment.", link: "newcomers" },
+          { text: "Add an ID on 50 observations by newcomers, Unknown or not (use the filters to pull up groups you know), and welcome some of them with a short, friendly comment.", link: "newcomers" } ] },
         2: { guides: ["palms", "grasses"], challenges: [
           { text: "Read the guide to sorting palms. Sort 25 palm observations made by other people." },
           { text: "Read the guide to sorting grasses & allies. Sort 50 grass & allies observations made by other people." },
-          { text: "Sort 50 more plant observations: palms, grasses & allies, or another plant sorting guide." } ] },
+          { text: "Sort 50 more plant observations: palms, grasses & allies, or pick another plant sorting guide." } ] },
         3: { guides: ["annotPlants", "annotBugs"], challenges: [
           { text: "Read the guides to annotating flowering plants and annotating arthropods. Annotate 25 of your own observations.", link: "ownBoth" },
           { text: "Annotate 50 flowering plant observations made by other people." },
           { text: "Annotate 50 arthropod observations made by other people." } ] },
-        4: { guides: ["winged", "odonata"], challenges: [
-          { text: "Read the guide to sorting winged insects. Sort 25 winged insect observations made by other people." },
-          { text: "Read the guide to sorting damselflies (the third page of the dragonflies & damselflies guide). Sort 50 damselfly observations made by other people." },
-          { text: "Sort 50 more arthropod observations: winged insects, damselflies, or another arthropod sorting guide." } ] }
+        4: { guides: ["odonata", "winged"], challenges: [
+          { text: "Read the guide to sorting dragonflies (page 2 of the dragonflies and damselflies guide). Sort 25 dragonfly observations made by other people." },
+          { text: "Read the guide to sorting winged insects. Sort 50 winged insect observations made by other people." },
+          { text: "Read the guide to sorting damselflies (page 3 of the dragonflies and damselflies guide). Sort 50 damselfly observations made by other people." } ] }
       }
     }
   },
 
   newcomer: {
-    who: "Welcome! Getting started is made for people who are new to iNaturalist.",
+    who: "Welcome! Getting Started is made for people who are new to iNaturalist.",
     label: "your first step",
     body: "Make a free account. Then photograph something wild near you, like a plant, a bug, or a mushroom, and post it.",
     button: "Join iNaturalist ->"
@@ -326,7 +324,9 @@ const CONTENT = {
   },
 
   save: {
-    pdf:      { label: "Download your challenges (PDF) ->", desc: "All four weeks, in the same format as the ID guides." },
+    pdf:      { label: "Download your challenges (PDF) ->", lib: "idathon-tiers.js",
+                mine: "Its links open {login}'s own observations.", making: "Making your PDF…",
+                failed: "We couldn't make your PDF here.", general: "Open the general PDF instead ->" },
     bookmark: { label: "Bookmark your tier page ->", desc: "Your whole month on one page, with links to your own observations." },
     idathon:  { label: "Go to the ID-a-thon page ->", desc: "Where each week's guides go up." }
   },
@@ -416,6 +416,11 @@ html,body{margin:0;background:#fff}
 .idq .watch strong{font-family:"Libre Baskerville",Georgia,serif}
 .idq .save p,.idq .pick a{display:block;margin:0 0 12px;font-weight:700;text-decoration:none}
 .idq .pick a:hover{text-decoration:underline}
+.idq .save .linkbtn{font-weight:700;text-decoration:none;text-align:left}
+.idq .save .linkbtn:hover{text-decoration:underline}
+.idq .save .linkbtn[disabled]{opacity:.6;cursor:wait}
+.idq .savenote{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.idq .savenote:empty{display:none}
 .idq .personal{font-size:15px;color:var(--muted);padding-bottom:18px}
 .idq .personal label{color:var(--ink)}
 .idq .personal input[type=text]{margin:0;flex:1;min-width:0}
@@ -479,15 +484,17 @@ function currentWeek() { // 0 = before Jan 1, 1–4 = that week, 5 = after Jan 3
   return [4, 3, 2, 1].find(n => d >= weekStart(n));
 }
 const shownWeek = () => { const c = currentWeek(); return c === 0 || c === 5 ? 1 : c; };
-const weekHref = n => fill(C.weekUrl, { anchor: C.weeks[n].anchor });
-const startHere = () => `${ext(weekHref(shownWeek()), R.startHere.text, 'go')}${ph(R.startHere.ph)}`;
+const weekHref = () => C.weekUrl;
+// A week's guides are linked once that week shows on the wiki.
+const guidesOpen = n => today() >= new Date((C.weeks[n].reveal || C.weeks[n].start) + 'T00:00:00');
+const startHere = () => ext(weekHref(), R.startHere.text, 'go');
 
 // ---------- Scoring ----------
 function tierForCount(n) { return ORDER.findIndex(k => n <= C.tierMax[k]); }
 function suggestion() {
   if (S.source === 'new') return { key: 'getting', why: '' };
-  // neverIded: has never made an ID for someone else, so must start in Getting started.
-  // everIded: has made at least one, so "make your first ID" (Getting started) never fits.
+  // neverIded: has never made an ID for someone else, so must start in Getting Started.
+  // everIded: has made at least one, so "make your first ID" (Getting Started) never fits.
   let base, why, neverIded, everIded;
   if (S.source === 'lookup') {
     neverIded = S.ids2026 === 0 && S.idsAll === 0;
@@ -508,7 +515,7 @@ function suggestion() {
 }
 
 // ---------- Username lookup ----------
-const LOGIN_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{1,39}$/;
+const LOGIN_RE = /^[A-Za-z][A-Za-z0-9_-]{1,39}$/; // iNaturalist logins start with a letter
 class ApiError extends Error { constructor(kind) { super(kind); this.kind = kind; } }
 async function api(path, params) {
   const ctl = new AbortController();
@@ -556,15 +563,14 @@ function ownLink(key) {
 const challengeItem = c => `${t(c.text)}${c.link ? ownLink(c.link) : ''}`;
 function guideLinks(keys, week, withMore) {
   const W = C.weeks[week];
-  const opens = today() < weekStart(week) ? ` (${fill(R.opens, { date: W.dates.split('–')[0] })})` : '';
-  const link = k => ext(fill(C.guidesUrl, { anchor: C.guides[k].anchor }), C.guides[k].name);
+  const open = guidesOpen(week);
+  const opens = open ? '' : ` (${fill(R.opens, { date: W.dates.split('–')[0] })})`;
+  const link = k => open ? ext(C.guides[k].pdf, C.guides[k].name) : esc(C.guides[k].name);
   const more = withMore ? W.guides.filter(k => !keys.includes(k)) : [];
-  return `<p class="meta">${t(R.guidesLabel)} ${keys.map(link).join(', ')}${esc(opens)}${ph(C.guidesPh)}</p>` +
+  return `<p class="meta">${t(R.guidesLabel)} ${keys.map(link).join(', ')}${esc(opens)}</p>` +
     (more.length ? `<p class="meta">${t(R.moreGuides)} ${more.map(link).join(', ')}</p>` : '') +
-    (withMore ? `<p class="meta">${ext(fill(C.weekUrl, { anchor: W.anchor }), fill(C.weekLink, { n: week }))}</p>` : '');
+    (withMore ? `<p class="meta">${ext(C.weekUrl, C.weekLink)}</p>` : '');
 }
-const bestPractices = () => `<p class="meta">${t(C.bestPractices.lead)} ${ext(C.bestPractices.url, C.bestPractices.text)}${ph(C.bestPractices.ph)}</p>`;
-const peek = () => `<p class="meta">${t(C.guidePreview.lead)} ${ext(C.guidePreview.url, C.guidePreview.text)}${ph(C.guidePreview.ph)}</p>`;
 function bookmarkHref(slug) {
   const base = C.meta.quizUrl.url || (location.origin + location.pathname);
   return PROTO ? `#tier-${slug}` : `${base}?tier=${encodeURIComponent(slug)}#tier-${slug}`;
@@ -636,7 +642,7 @@ const SCREENS = {
         ${note ? `<p class="meta">${t(note)}</p>` : ''}
         ${dots([...wn.challenges.map(challengeItem), `<em>${t(C.weeks[n].asYouGo)}</em>`])}
         ${stretchLine(tr, true)}
-        ${big ? `<p class="meta">${t(R.reassure)} ${ext(C.guidePreview.url, C.guidePreview.text)}${ph(C.guidePreview.ph)}</p>` : ''}
+        ${big ? `<p class="meta">${t(R.reassure)} ${ext(C.guidePreview.url, C.guidePreview.text)}</p>` : ''}
         ${startHere()}
         <p class="more"><a href="#tier-${tr.slug}">${t(R.allWeeks)}</a></p>
       </div>
@@ -671,7 +677,7 @@ const SCREENS = {
       </div>
       ${personal}
       <div class="box">
-        <p class="meta noprint">${t(C.bestPractices.lead)} ${ext(C.bestPractices.url, C.bestPractices.text)}${ph(C.bestPractices.ph)} · ${ext(C.guidePreview.url, C.guidePreview.text)}${ph(C.guidePreview.ph)}</p>
+        <p class="meta noprint">${ext(C.bestPractices.url, C.bestPractices.text)} · ${ext(C.weekUrl, C.weekLink)}</p>
         ${weeks}
         <p class="selfreport">${t(R.selfReport)}</p>
         <div class="noprint">${startHere()}</div>
@@ -712,12 +718,41 @@ function nudge(key) {
 
 function saveBox(tr) {
   const S1 = C.save;
+  const pdf = S.login
+    ? `<button type="button" class="linkbtn" data-act="pdf" data-tier="${tr.n}">${t(S1.pdf.label)}</button>
+       <span class="savenote">${t(fill(S1.pdf.mine, { login: S.login }))}</span><span class="savenote" id="pdfstatus" role="status"></span>`
+    : ext(tr.pdf.url, S1.pdf.label);
   return `<div class="box save noprint">
     <div class="label">${t(R.save)}</div>
-    <p>${ext(tr.pdf.url, S1.pdf.label)}${ph(tr.pdf.ph)}</p>
-    <p><a href="${esc(bookmarkHref(tr.slug))}"${TOP}>${t(S1.bookmark.label)}</a>${ph(C.meta.quizUrl.ph)}</p>
+    <p>${pdf}</p>
+    <p><a href="${esc(bookmarkHref(tr.slug))}"${TOP}>${t(S1.bookmark.label)}</a></p>
     <p>${ext(C.meta.idathonPage, S1.idathon.label)}</p>
   </div>`;
+}
+
+// Personal PDF: Alison's idathon-tiers.js holds all four tier PDFs (about 1.2 MB), so it loads only on click.
+let tiersLib = null;
+function loadTiers() {
+  if (window.IDathonTiers) return Promise.resolve(window.IDathonTiers);
+  if (!tiersLib) tiersLib = new Promise((resolve, reject) => {
+    const sc = document.createElement('script');
+    sc.src = C.save.pdf.lib;
+    sc.onload = () => window.IDathonTiers ? resolve(window.IDathonTiers) : reject(new Error('no lib'));
+    sc.onerror = () => { tiersLib = null; sc.remove(); reject(new Error('load failed')); };
+    document.head.appendChild(sc);
+  });
+  return tiersLib;
+}
+async function savePdf(n, btn) {
+  const st = document.getElementById('pdfstatus'), tr = C.tracks[ORDER[n - 1]], P = C.save.pdf;
+  btn.disabled = true; st.textContent = ' ' + P.making;
+  try {
+    const lib = await loadTiers();
+    await lib.save(n, S.login);
+    st.textContent = '';
+  } catch (err) {
+    st.innerHTML = err && err.code === 'declined' ? '' : ` ${esc(P.failed)} ${ext(tr.pdf.url, P.general)}`;
+  } finally { btn.disabled = false; }
 }
 
 // ---------- Routing (hash = plain screen names, so the back button works) ----------
@@ -749,6 +784,7 @@ quiz.addEventListener('click', e => {
   const i = +b.dataset.i, act = b.dataset.act;
   if (act === 'pick') { S.week = Q.pick.options[i].week; go('user'); }
   else if (act === 'spot') go('result');
+  else if (act === 'pdf') savePdf(+b.dataset.tier, b);
   else if (act === 'newcomer') { S.source = 'new'; S.login = ''; S.conf = null; go('spot'); }
   else if (act === 'conf') { S.conf = Q.confidence.options[i]; go('spot'); }
   else if (act === 'clearuser') { S.login = ''; if (S.source === 'lookup') S.source = null; route(); }
