@@ -84,7 +84,7 @@ const CONTENT = {
       label: "iNaturalist username",
       placeholder: "e.g. naturelover42",
       button: "Look me up",
-      looking: "Looking you up…",
+      looking: "Looking you up …",
       found: "Got it: {login} made {ids} for other people in 2026.",
       foundLapsed: "Got it: {login} made no IDs for other people in 2026, but {ids} before that.",
       foundNone: "Got it: {login} hasn't made an ID for someone else yet.",
@@ -99,17 +99,17 @@ const CONTENT = {
     confidence: {
       heading: "How much of what you find outside can you identify?",
       options: [
-        { text: "Not much yet. I'm still learning the basics.", step: -1, tier: "getting", reason: "You said you're still learning the basics, so we moved you down a tier." },
+        { text: "Not much yet. I'm still learning the basics.", step: -1, tier: "getting", reason: "You said you're still learning the basics, so we suggested a gentler start." },
         { text: "The common things, like familiar birds and weeds.", step: 0, tier: "building" },
         { text: "One or two groups really well (for example, “birds” or “mushrooms”).", step: 0, tier: "leveling" },
-        { text: "Most of it, often down to species.", step: 1, tier: "deep", reason: "You said you can identify most of what you find, so we moved you up a tier." }
+        { text: "Most of it, often down to species.", step: 1, tier: "deep", reason: "You said you can identify most of what you find, so we suggested a bigger challenge." }
       ]
     }
   },
 
   weeks: {
     1: { topic: "Unknowns & New Users", dates: "Jan 1–9", start: "2027-01-01", reveal: "2026-12-01", image: "fungus",
-         pick: "Week 1 (Jan 1–9), giving Unknown observations their first ID and welcoming new users.",
+         pick: "Week 1 (Jan 1–9), giving Unknown observations their first ID and welcoming new iNatters.",
          guides: ["unknowns", "captive", "newAccounts"],
          asYouGo: "Mark captive/cultivated if needed.",
          extra: "Finished this week's challenges? Go back and do more of the one you enjoyed most!" },
@@ -222,7 +222,7 @@ const CONTENT = {
       weeks: {
         1: { guides: ["unknowns", "newAccounts", "captive"], challenges: [
           { text: "Read the guide to identifying Unknown observations. Clear your own Unknowns, if you have any. If you don't, make 10 IDs on other people's Unknowns instead.", link: "ownUnknowns" },
-          { text: "Read the guide to helping new users. Add an ID on 10 observations by newcomers (Unknowns or not, your choice) and welcome some of them with a short, friendly comment.", link: "newcomers" },
+          { text: "Read the guide to helping new users. Add an ID to 10 observations by newcomers (Unknowns or not, your choice) and welcome some of them with a short, friendly comment.", link: "newcomers" },
           { text: "Make 25 IDs on Unknowns, as specific as you're confident about." } ] },
         2: { guides: ["ferns", "flowering", "palms"], challenges: [
           { text: "Read the guide to sorting ferns. Sort 10 fern observations made by other people." },
@@ -247,11 +247,11 @@ const CONTENT = {
       weeks: {
         1: { guides: ["unknowns", "newAccounts", "captive"], challenges: [
           { text: "Read the guide to identifying Unknown observations. Make 25 IDs on Unknowns." },
-          { text: "Read the guide to helping new users. Add an ID on 25 Unknown observations by newcomers and welcome some of them with a short, friendly comment.", link: "newcomers" },
-          { text: "Add an ID on 50 observations by newcomers, Unknown or not (use the filters to pull up groups you know), and welcome some of them with a short, friendly comment.", link: "newcomers" } ] },
+          { text: "Read the guide to helping new users. Add an ID to 25 Unknown observations by newcomers and welcome some of them with a short, friendly comment.", link: "newcomers" },
+          { text: "Add an ID to 50 observations by newcomers, Unknown or not (use the filters to pull up groups you know), and welcome some of them with a short, friendly comment.", link: "newcomers" } ] },
         2: { guides: ["palms", "grasses"], challenges: [
           { text: "Read the guide to sorting palms. Sort 25 palm observations made by other people." },
-          { text: "Read the guide to sorting grasses & allies. Sort 50 grass & allies observations made by other people." },
+          { text: "Read the guide to sorting grasses & allies. Sort 50 observations of grasses & allies made by other people." },
           { text: "Sort 50 more plant observations: palms, grasses & allies, or pick another plant sorting guide." } ] },
         3: { guides: ["annotPlants", "annotBugs"], challenges: [
           { text: "Read the guides to annotating flowering plants and annotating arthropods. Annotate 25 of your own observations.", link: "ownBoth" },
@@ -268,7 +268,7 @@ const CONTENT = {
   newcomer: {
     who: "Welcome! Getting Started is made for people who are new to iNaturalist.",
     label: "your first step",
-    body: "Make a free account. Then photograph something wild near you, like a plant, a bug, or a mushroom, and post it.",
+    body: "Make a free account. Then photograph something wild near you, like a plant, a bug, or a mushroom, and share it on iNaturalist.",
     button: "Join iNaturalist ->"
   },
 
@@ -325,7 +325,7 @@ const CONTENT = {
 
   save: {
     pdf:      { label: "Download your challenges (PDF) ->", lib: "idathon-tiers.js",
-                mine: "Its links open {login}'s own observations.", making: "Making your PDF…",
+                mine: "Its links open {login}'s own observations.", making: "Making your PDF …",
                 failed: "We couldn't make your PDF here.", general: "Open the general PDF instead ->" },
     bookmark: { label: "Bookmark your tier page ->", desc: "Your whole month on one page, with links to your own observations." },
     idathon:  { label: "Go to the ID-a-thon page ->", desc: "Where each week's guides go up." }
