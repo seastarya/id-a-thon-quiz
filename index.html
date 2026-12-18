@@ -340,7 +340,6 @@ const CONTENT = {
     pdf:      { label: "Download your challenges (PDF) ->", lib: "idathon-tiers.js",
                 mine: "The PDF's links open {login}'s own observations.", making: "Making your PDF …",
                 failed: "We couldn't make your PDF here.", general: "Open the general PDF instead ->" },
-    bookmark: { label: "Bookmark your tier page ->", desc: "Your whole month on one page, with links to your own observations." },
     idathon:  { label: "Go to the ID-a-thon page ->", desc: "Where each week's guides go up." }
   },
 
@@ -648,10 +647,6 @@ function guideLinks(keys, week, withMore) {
     (more.length ? `<p class="meta">${t(R.moreGuides)} ${more.map(link).join(', ')}</p>` : '') +
     (withMore ? `<p class="meta">${ext(C.weekUrl, C.weekLink)}</p>` : '');
 }
-function bookmarkHref(slug) {
-  const base = C.meta.quizUrl.url || (location.origin + location.pathname);
-  return PROTO ? `#tier-${slug}` : `${base}?tier=${encodeURIComponent(slug)}#tier-${slug}`;
-}
 
 // ---------- Screens ----------
 const shell = (inner, id) => `<div class="screen" data-screen="${id}">${inner}</div>`;
@@ -809,7 +804,6 @@ function saveBox(tr) {
   return `<div class="save noprint" role="group" aria-label="${esc(cap(R.save))}">
       <div class="savebtns">
         ${pdf}
-        <a class="go ghost" href="${esc(bookmarkHref(tr.slug))}"${TOP}>${t(S1.bookmark.label)}</a>
         ${ext(C.meta.idathonPage, S1.idathon.label, 'go ghost')}
       </div>
       ${S.login ? `<p class="savenote">${t(fill(S1.pdf.mine, { login: S.login }))}</p>` : ''}<p class="savenote" id="pdfstatus" role="status"></p>
