@@ -35,8 +35,7 @@ const CONTENT = {
     api: "https://api.inaturalist.org/v1",
     timeoutMs: 8000,
     current: null,
-    maxLookups: 5,
-    progress: { d1: "2027-01-01", d2: "2027-01-31T23:59:59" }
+    maxLookups: 5
   },
 
   tierOrder: ["getting", "building", "leveling", "deep"],
@@ -317,19 +316,7 @@ const CONTENT = {
     moreGuides: "Also this week:",
     opens: "opens {date}",
     asYouGo: "As you go:",
-    progressSoon: "From January 1, come back to this page to check your progress.",
-    progressLabel: "your progress",
-    progressLead: "See how many IDs you've made for other people since January 1.",
-    progressButton: "Check my progress",
-    progressChecking: "Checking …",
-    progressResult: "{login} has made {ids} for other people this January.",
-    progressGoal: "Your tier's challenges add up to {total}, so you're {pct}% of the way there.",
-    progressDone: "That's every ID in your tier's challenges. Amazing work!",
-    progressNote: "This counts IDs only, not annotations.",
-    progressBusy: "iNaturalist is busy right now. Try again in a little while.",
-    progressOffline: "We can't reach iNaturalist right now. Try again in a little while.",
-    progressTooMany: "That's enough lookups for one visit. Try again later.",
-    personalize: "Add your username to get links to your own observations and check your progress:",
+    personalize: "Add your username to get links to your own observations:",
     personalizeButton: "Add links",
     personalized: "Links below go to {login}'s observations.",
     changeUser: "Use a different username",
@@ -369,6 +356,7 @@ html,body{margin:0;background:#fff}
 .idq a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
 .idq a:hover{color:var(--green-dk)}
 .idq .nw{white-space:nowrap}
+.idq .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .idq .arr{display:inline-block;width:.9em;height:.9em;margin-left:.3em;vertical-align:-.1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .idq .arr.back{margin:0 .3em 0 0}
 /* action links: bold, green, no underline until hover */
@@ -459,8 +447,6 @@ html,body{margin:0;background:#fff}
 .idq .personal label{color:var(--ink)}
 .idq .personal input[type=text]{margin:0;flex:1;min-width:0}
 .idq .personal .go{padding:10px 16px;font-size:15px}
-.idq .progress p{margin:0 0 12px}
-.idq .progress .status{margin:12px 0 0}
 .idq .selfreport{font-size:14px;color:var(--muted);margin:8px 0 16px}
 .idq .footer-note{border-top:1px solid var(--line);padding-top:18px;margin:8px 0 0;text-align:center;font-size:15px}
 .idq .crumbs{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;text-align:center;font-size:14px;color:var(--muted)}
@@ -565,9 +551,11 @@ const ph = n => n && PROTO ? ` <span class="ph">${esc(n)}</span>` : '';
 const num = n => Number(n).toLocaleString('en-US');
 const idsN = n => num(n) + (Number(n) === 1 ? ' ID' : ' IDs');
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const TOP = PROTO ? '' : ' target="_top"'; // iNaturalist links leave an embed and open in the full window
+// Links that leave the quiz open in a new tab, so people keep their result. Screen readers hear "opens in a new tab".
+const NEWTAB = ' target="_blank" rel="noopener"';
+const NEWTAB_NOTE = '<span class="sr"> (opens in a new tab)</span>';
 const act = (url, text) => ext(url, text, 'act');
-const ext = (url, text, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(url)}"${TOP}>${t(text)}</a>`;
+const ext = (url, text, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(url)}"${NEWTAB}>${t(text)}${NEWTAB_NOTE}</a>`;
 const img = key => PROTO
   ? `<span class="cut imgph">${esc(cap(key))} cut-out</span>`
   : `<img class="cut" src="${esc(C.images[key])}" alt="">`;
@@ -654,37 +642,6 @@ async function lookup(login) {
   const res = { login, year, all };
   CACHE.set(keyL, res);
   return res;
-}
-
-// Progress: IDs for others since Jan 1. Not cached, so a second check picks up new IDs, but it counts toward the cap.
-async function progress(login) {
-  if (lookups >= C.lookup.maxLookups) throw new ApiError('toomany');
-  lookups++;
-  const P = C.lookup.progress;
-  const params = { user_id: login, own_observation: 'false', per_page: 0, d1: P.d1, d2: P.d2 };
-  if (C.lookup.current) params.current = C.lookup.current;
-  return api('identifications', params);
-}
-const tierTotal = tr => [1, 2, 3, 4].reduce((a, n) => a + tr.weekTotals[n][0], 0);
-function progressBox(tr) {
-  if (!S.login || currentWeek() === 0) return '';
-  return `<div class="personal progress noprint"><div class="label">${t(R.progressLabel)}</div>
-      <p>${t(R.progressLead)}</p>
-      <button type="button" class="go" data-act="progress" data-tier="${tr.n}">${t(R.progressButton)}</button>
-      <p class="status" id="prstatus" role="status"></p></div>`;
-}
-async function checkProgress(n, btn) {
-  const st = document.getElementById('prstatus'), tr = C.tracks[ORDER[n - 1]];
-  btn.disabled = true; st.className = 'status'; st.textContent = R.progressChecking;
-  try {
-    const ids = await progress(S.login), total = tierTotal(tr);
-    const goal = ids >= total ? R.progressDone : fill(R.progressGoal, { total: idsN(total), pct: Math.floor(ids / total * 100) });
-    st.className = 'status ok';
-    st.textContent = `${fill(R.progressResult, { login: S.login, ids: idsN(ids) })} ${goal} ${R.progressNote}`;
-  } catch (err) {
-    st.className = 'status err';
-    st.textContent = { notfound: Q.user.notFound, busy: R.progressBusy, toomany: R.progressTooMany }[err.kind] || R.progressOffline;
-  } finally { btn.disabled = false; }
 }
 
 // ---------- Personal links ----------
@@ -823,11 +780,9 @@ const SCREENS = {
         ${saveBox(tr)}
       </div>
       ${personal}
-      ${progressBox(tr)}
       <div class="box">
         <p class="helpful noprint">${act(C.bestPractices.url, C.bestPractices.text)}${act(C.weekUrl, C.weekLink)}</p>
         ${weeks}
-        ${currentWeek() === 0 ? `<p class="selfreport">${t(R.progressSoon)}</p>` : ''}
         <div class="noprint">${startHere()}</div>
       </div>
       <p class="footer-note noprint"><a class="act" href="#intro" data-act="restart">${t(R.trackRetake)}</a></p>`;
@@ -933,7 +888,6 @@ quiz.addEventListener('click', e => {
   if (act === 'pick') { S.week = Q.pick.options[i].week; go('user'); }
   else if (act === 'spot') go('result');
   else if (act === 'pdf') savePdf(+b.dataset.tier, b);
-  else if (act === 'progress') checkProgress(+b.dataset.tier, b);
   else if (act === 'newcomer') { S.source = 'new'; S.login = ''; S.conf = null; afterLast(); }
   else if (act === 'conf') { S.conf = Q.confidence.options[i]; afterLast(); }
   else if (act === 'clearuser') { S.login = ''; if (S.source === 'lookup') S.source = null; route(); }
