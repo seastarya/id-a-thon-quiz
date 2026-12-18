@@ -292,30 +292,26 @@ const CONTENT = {
     reassure: "Each challenge has a guide that walks you through it.",
     nearCutoff: { leveling: 100, deep: 700 },
     nudge: "If it feels like too much, try {track} instead.",
-    challenges: "week 1 challenges · starts {date}",
-    challengesNow: "this week's challenges · week {n}, {dates}",
-    challengesOver: "week 1 challenges",
+    challenges: "starts {date}",
+    challengesNow: "this week",
+    challengesOver: "any time",
     lateNote: "Earlier weeks are on your tier page, and their guides are still up.",
     overNote: "The ID-a-thon ended January 31, but the challenges still work any time.",
     thisWeek: "this week",
     watchPast: "Week {n} ({topic}) has passed, but its guides are still on the ID-a-thon page.",
     watchNow: "{pick} That's this week.",
-    trackChallenges: "your challenges",
     allWeeks: "See all four weeks ->",
-    startHere: { text: "Start here ->" },
+    startHere: { text: "Start with the guides ->" },
     save: "save your tier",
     choose: "Not quite right? Try another tier.",
-    chooseHint: "They're all open to everyone.",
     suggested: "Suggested",
     retake: "Start over",
     trackKicker: "iNaturalist ID-a-thon · January 1–31, 2027",
     trackHeading: "{track} tier",
-    trackIntro: "Here's the whole month. Each week's guides go up on the ID-a-thon page when that week starts.",
     yourWeek: "your week to watch",
     guidesLabel: "Guides:",
     moreGuides: "Also this week:",
     opens: "opens {date}",
-    asYouGo: "As you go:",
     personalize: "Add your username to get links to your own observations:",
     personalizeButton: "Add links",
     personalized: "Links below go to {login}'s observations.",
@@ -325,12 +321,12 @@ const CONTENT = {
 
   save: {
     pdf:      { label: "Download your challenges (PDF) ->", lib: "idathon-tiers.js",
-                mine: "The PDF's links open {login}'s own observations.", making: "Making your PDF …",
+                making: "Making your PDF …",
                 failed: "We couldn't make your PDF here.", general: "Open the general PDF instead ->" },
-    idathon:  { label: "Go to the ID-a-thon page ->", desc: "Where each week's guides go up." }
+    idathon:  { label: "Go to the ID-a-thon page ->" }
   },
 
-  crumbs: { label: "Already took the quiz? Go straight to your tier:", idathon: "Or go to the ID-a-thon page ->" }
+  crumbs: { label: "Already took the quiz? Go straight to your tier:", labelTier: "Switch to another tier:", idathon: "Or go to the ID-a-thon page ->" }
 };
 </script>
 <!-- =================== END OF QUIZ CONTENT =================== -->
@@ -405,6 +401,7 @@ html,body{margin:0;background:#fff}
 .idq .results-intro .cut{width:96px;height:96px;display:block;margin:0 auto 12px}
 .idq .results-intro p{color:var(--muted);margin:0 0 6px}
 .idq .results-intro .nudge{font-size:15px;margin-top:8px}
+.idq .results-intro .tierintro{font-size:15px;margin-top:8px}
 .idq .box,.idq .newbox,.idq .personal,.idq .watch{border-top:1px solid var(--line);padding:22px 0 4px;margin:0}
 .idq .label{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;font-size:18px;line-height:1.3;margin:0 0 12px;color:var(--ink)}
 .idq .label::first-letter{text-transform:uppercase}
@@ -457,7 +454,7 @@ html,body{margin:0;background:#fff}
 /* ===== Look of Alison's tier PDFs (Dec 17): cream page, white cards, week colours ===== */
 html,body{background:#f7f5ed}
 body{background-image:linear-gradient(rgba(216,208,188,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(216,208,188,.22) 1px,transparent 1px);background-size:24px 24px}
-.idq{--ink:#1a1a1a;--text:#454545;--muted:#5f5a4e;--line:#d8d0bc;--green:#5d8017;--green-dk:#4a6812;--leaf:#73ab00;--wash:#f7f5ed;--beige:#e2d9c2;
+.idq{--ink:#1a1a1a;--text:#454545;--muted:#5f5a4e;--line:#d8d0bc;--green:#567714;--green-dk:#4a6812;--leaf:#73ab00;--wash:#f7f5ed;--beige:#e2d9c2;
   --w1:#73ab00;--w1t:#4f7a00;--w2:#24b1a1;--w2t:#167c70;--w3:#de940f;--w3t:#9a5b06;--w4:#5d8017;--w4t:#4a6812;
   background:transparent;color:var(--text)}
 .idq h2,.idq .q-text,.idq .label,.idq .wk,.idq .watch strong{font-weight:400;color:var(--ink)}
@@ -478,7 +475,7 @@ body{background-image:linear-gradient(rgba(216,208,188,.22) 1px,transparent 1px)
 .idq .newsave{padding:0 0 18px}
 .idq .footer-note{border-top:1px solid var(--line)}
 .idq .crumbs{border-top-color:var(--line)}
-.idq .helpful{border-bottom-color:var(--line)}
+.idq .helpful{border-bottom:0;padding-bottom:0;margin-bottom:18px}
 /* week colour */
 .idq .w1{--wk:var(--w1);--wkt:var(--w1t)}.idq .w2{--wk:var(--w2);--wkt:var(--w2t)}.idq .w3{--wk:var(--w3);--wkt:var(--w3t)}.idq .w4{--wk:var(--w4);--wkt:var(--w4t)}
 .idq .box[class*=" w"]{border-top:3px solid var(--wk)}
@@ -488,10 +485,10 @@ body{background-image:linear-gradient(rgba(216,208,188,.22) 1px,transparent 1px)
 .idq .wkhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 8px}
 .idq .wkbadge{font:700 11px/1 "Lato",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--wkt);border-radius:3px;padding:5px 8px;align-self:center}
 .idq .wkhead .wk{margin:0;font-size:21px}
-.idq .wkdates{margin-left:auto;font:700 12px "Lato",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
-.idq .wktags{margin:-2px 0 8px}
-.idq .wktags .tag{display:inline-block;margin:0 6px 0 0;font:700 11px/1.4 "Lato",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:2px 7px}
-@media (max-width:480px){.idq .wkdates{margin-left:0;width:100%}}
+.idq .wkwhen{margin-left:auto;display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.idq .wkdates{font:700 12px "Lato",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.idq .wkwhen .tag{display:inline-block;margin:0;font:700 11px/1.4 "Lato",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:2px 7px}
+@media (max-width:480px){.idq .wkwhen{margin-left:0;width:100%}}
 /* challenges: white cards with a coloured checkbox label */
 .idq ol.dots{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
 .idq ol.dots li{padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:16px}
@@ -499,7 +496,7 @@ body{background-image:linear-gradient(rgba(216,208,188,.22) 1px,transparent 1px)
 .idq .box ol.dots li{padding:12px 0 14px;border:0;border-bottom:1px solid var(--line);border-radius:0}
 .idq .box ol.dots li:last-child{border-bottom:0}
 .idq .chlabel{display:flex;align-items:center;gap:7px;font:700 12px/1.4 "Lato",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 6px}
-.idq .chk{width:11px;height:11px;border:1.5px solid var(--wk,var(--green));border-radius:2px;flex:none}
+.idq .chk{width:12px;height:12px;border:2px solid var(--wk,var(--green));border-radius:2px;flex:none}
 .idq .readline{font-size:14px;color:var(--text);margin:0 0 4px}
 .idq .read{display:inline-block;font:700 11px/1 "Lato",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--beige);border-radius:3px;padding:4px 6px;margin-right:4px;vertical-align:1px}
 .idq .task{margin:0;color:var(--ink)}
@@ -511,7 +508,7 @@ body{background-image:linear-gradient(rgba(216,208,188,.22) 1px,transparent 1px)
 .idq ul.tips{list-style:none;background:transparent;padding:0;margin:0 0 14px;font:13px/1.6 "Courier Prime","Courier New",monospace;color:var(--text)}
 .idq ul.tips li{position:relative;padding-left:14px}
 .idq ul.tips li::before{content:"";position:absolute;left:1px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--wk,var(--leaf))}
-.idq .wkmeta .tag,.idq .wktags .tag,.idq .pick a b{color:var(--green-dk);background:var(--beige)}
+.idq .wkwhen .tag,.idq .pick a b{color:var(--green-dk);background:var(--beige)}
 @media print{html,body{background:#fff}body{background-image:none}}
 
 /* review-only markers */
@@ -560,6 +557,7 @@ const img = key => PROTO
   ? `<span class="cut imgph">${esc(cap(key))} cut-out</span>`
   : `<img class="cut" src="${esc(C.images[key])}" alt="">`;
 const dots = items => `<ol class="dots">${items.map((x, i) => `<li><p class="chlabel"><span class="chk" aria-hidden="true"></span>Challenge ${i + 1}</p>${x}</li>`).join('')}</ol>`;
+const wkHead = (n, tags) => `<div class="wkhead"><span class="wkbadge">Week ${n}</span><h3 class="wk">${t(C.weeks[n].topic)}</h3><span class="wkwhen"><span class="wkdates">${t(C.weeks[n].dates)}</span>${tags.filter(Boolean).map(x => `<span class="tag">${t(x)}</span>`).join('')}</span></div>`;
 const tips = items => `<ul class="tips">${items.filter(Boolean).map(x => `<li>${t(x)}</li>`).join('')}</ul>`;
 const slugToKey = slug => ORDER.find(k => C.tracks[k].slug === slug);
 
@@ -673,7 +671,7 @@ function guideLinks(keys, week, withMore) {
 
 // ---------- Screens ----------
 const shell = (inner, id) => `<div class="screen" data-screen="${id}">${inner}</div>`;
-const crumbs = (onTier) => `<div class="crumbs${onTier ? ' joined' : ''}"><p>${t(C.crumbs.label)}</p><p class="tracks">${ORDER.map(k =>
+const crumbs = (onTier) => `<div class="crumbs${onTier ? ' joined' : ''}"><p>${t(onTier ? C.crumbs.labelTier : C.crumbs.label)}</p><p class="tracks">${ORDER.map(k =>
   `<a href="#tier-${C.tracks[k].slug}">${t(C.tracks[k].name)}</a>`).join(' · ')}</p><p>${ext(C.meta.idathonPage, C.crumbs.idathon)}</p></div>`;
 
 function questionScreen(n, q, optsHtml, back, extra = '') {
@@ -719,8 +717,7 @@ const SCREENS = {
   result() {
     const sug = suggestion(), key = sug.key, tr = C.tracks[key], wk = C.weeks[S.week || 1];
     const cur = currentWeek(), n = shownWeek(), wn = tr.weeks[n], isNew = S.source === 'new', big = key === 'leveling' || key === 'deep';
-    const label = cur === 0 ? fill(R.challenges, { date: C.weeks[1].dates.split('–')[0] })
-      : cur === 5 ? R.challengesOver : fill(R.challengesNow, { n, dates: C.weeks[n].dates });
+    const tag = cur === 0 ? fill(R.challenges, { date: C.weeks[1].dates.split('–')[0] }) : cur === 5 ? R.challengesOver : R.challengesNow;
     const note = cur === 5 ? R.overNote : cur > 1 ? R.lateNote : '';
     const pickW = S.week || 1;
     const watch = cur === 5 ? '' : pickW < cur ? fill(R.watchPast, { n: pickW, topic: C.weeks[pickW].topic })
@@ -730,16 +727,21 @@ const SCREENS = {
         <p class="kicker">${t(R.kicker)}</p>
         <h2 id="h" tabindex="-1">${t(fill(R.heading, { track: tr.name }))}</h2>
         <p>${t(isNew ? C.newcomer.who : (sug.why || tr.who))}</p>
+        <p class="tierintro">${t(tr.intro)}</p>
         ${big ? nudge(key) : ''}
         ${isNew ? '' : saveBox(tr)}
       </div>
       ${isNew ? `<div class="newbox"><div class="label">${t(C.newcomer.label)}</div><p>${t(C.newcomer.body)}</p>${ext(C.meta.signupUrl, C.newcomer.button, 'go')}</div>
       <div class="newsave">${saveBox(tr)}</div>` : ''}
-      <div class="box w${n}">
-        <div class="label">${t(label)}</div>
+      <div class="box">
+        <p class="helpful noprint">${act(C.bestPractices.url, C.bestPractices.text)}${act(C.weekUrl, C.weekLink)}</p>
+        <section class="week w${n}">
+        ${wkHead(n, [tag])}
         ${note ? `<p class="meta">${t(note)}</p>` : ''}
+        ${guideLinks(wn.guides, n, false)}
         ${dots(wn.challenges.map(challengeItem))}
         ${tips([C.weeks[n].asYouGo])}
+        </section>
         ${stretchLine(tr, true)}
         ${big ? `<p class="meta">${t(R.reassure)} ${ext(C.guidePreview.url, C.guidePreview.text)}</p>` : ''}
         ${startHere()}
@@ -765,8 +767,7 @@ const SCREENS = {
     const weeks = [1, 2, 3, 4].map(n => {
       const w = tr.weeks[n], W = C.weeks[n];
       return `<section class="week w${n}">
-        <div class="wkhead"><span class="wkbadge">Week ${n}</span><h3 class="wk">${t(W.topic)}</h3><span class="wkdates">${t(W.dates)}</span></div>
-        ${currentWeek() === n || S.week === n ? `<p class="wktags">${currentWeek() === n ? `<span class="tag">${t(R.thisWeek)}</span>` : ''}${S.week === n ? `<span class="tag">${t(R.yourWeek)}</span>` : ''}</p>` : ''}
+        ${wkHead(n, [currentWeek() === n && R.thisWeek, S.week === n && R.yourWeek])}
         ${guideLinks(w.guides, n, false)}
         ${dots(w.challenges.map(challengeItem))}
         ${tips([W.asYouGo, W.extra])}
@@ -829,7 +830,7 @@ function saveBox(tr) {
         ${pdf}
         ${ext(C.meta.idathonPage, S1.idathon.label, 'go ghost')}
       </div>
-      ${S.login ? `<p class="savenote">${t(fill(S1.pdf.mine, { login: S.login }))}</p>` : ''}<p class="savenote" id="pdfstatus" role="status"></p>
+      <p class="savenote" id="pdfstatus" role="status"></p>
     </div>`;
 }
 
